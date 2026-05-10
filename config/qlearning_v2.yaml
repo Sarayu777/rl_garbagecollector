@@ -1,0 +1,9 @@
+run_id: "run_2"
+episodes: 200
+alpha: 0.5
+gamma: 0.95
+epsilon_start: 1.0
+epsilon_end: 0.01
+epsilon_decay: 0.99
+policy_save_path: "policies/policy_v2_explored.pkl"
+results_save_path: "results/results_2.csv"
