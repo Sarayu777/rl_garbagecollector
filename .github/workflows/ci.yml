@@ -1,0 +1,32 @@
+name: RL Training CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.12'
+
+    - name: Install dependencies
+      run: pip install -r requirements.txt
+
+    - name: Run experiment 1
+      run: python train.py --config config/qlearning_v1.yaml
+
+    - name: Run baseline
+      run: python baseline.py
+
+    - name: Check policy file exists
+      run: test -f policies/policy_v1.pkl && echo "Policy saved successfully"
